@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for you</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #0f0f12, #1a1a22);
+  color: #f5f5f5;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.container {
+  max-width: 750px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+}
+
+p {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 26px;
+  border: 1px solid #f5f5f5;
+  text-decoration: none;
+  color: #f5f5f5;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #f5f5f5;
+  color: #0f0f12;
+}
+
+.fade {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 1.2s ease;
+}
+
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<section>
+  <div class="container fade">
+    <h1>happy valentines day</h1>
+    <p>this is for you</p>
+    <a href="#section2" class="button">scroll</a>
+  </div>
+</section>
+
+<section id="section2">
+  <div class="container fade">
+    <h2>what loving you feels like</h2>
+    <p>
+      loving you feels like something steady in the middle of noise.
+      like finding calm without searching for it
+      like knowing i dont have to perform to be chosen
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="container fade">
+    <h2>if distance didnt exist</h2>
+    <p>
+      there would be no countdowns
+      no measuring days 
+      just real space
+      real time
+      real us
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="container fade">
+    <h2>august.</h2>
+    <p>
+      this isnt long distance forever
+    </p>
+  </div>
+</section>
+
+<script>
+
+const faders = document.querySelectorAll('.fade');
+
+const appearOptions = {
+  threshold: 0.2
+};
+
+const appearOnScroll = new IntersectionObserver(function(
+  entries,
+  appearOnScroll
+) {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) {
+      return;
+    } else {
+      entry.target.classList.add('show');
+      appearOnScroll.unobserve(entry.target);
+    }
+  });
+}, appearOptions);
+
+faders.forEach(fader => {
+  appearOnScroll.observe(fader);
+});
+
+</script>
+
+</body>
+</html>
